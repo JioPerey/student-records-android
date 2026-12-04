@@ -13,7 +13,7 @@ A small Android app for Create, Read, Update and Delete of student records. It i
 | Member 5 | Kenneth Perjes | Developer and UI | Delete dialog and theme |
 
 ## How to clone and run
-Team Motto: To Build And Deploy
+Team Motto: To Build, Collaborate, And Deploy
 1. Install Android Studio and the Android 17.0 (API 37) SDK platform.
 2. Clone the repo.
 
