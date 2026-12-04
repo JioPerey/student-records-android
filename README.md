@@ -15,7 +15,7 @@ A small Android app for Create, Read, Update and Delete of student records. It i
 Team motto: TBD
 
 ## How to clone and run
-
+Team Motto: To Build, Collaborate, And Deploy
 1. Install Android Studio and the Android 17.0 (API 37) SDK platform.
 2. Clone the repo.
 
