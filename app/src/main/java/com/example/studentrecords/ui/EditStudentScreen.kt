@@ -3,18 +3,36 @@ package com.example.studentrecords.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -29,8 +47,13 @@ import com.example.studentrecords.StudentViewModel
 import com.example.studentrecords.data.Student
 import com.example.studentrecords.util.validateStudent
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () -> Unit) {
+fun EditStudentScreen(
+    viewModel: StudentViewModel,
+    studentId: Int,
+    onDone: () -> Unit,
+) {
     var loadedStudent by remember { mutableStateOf<Student?>(null) }
     var name by remember { mutableStateOf("") }
     var course by remember { mutableStateOf("") }
@@ -49,109 +72,182 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
     }
 
     val currentStudent = loadedStudent
-    if (currentStudent == null) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .safeDrawingPadding(),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("Loading...")
-        }
-        return
-    }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .safeDrawingPadding()
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-        Text(
-            text = "Edit student",
-            style = MaterialTheme.typography.headlineSmall
-        )
-
-        OutlinedTextField(
-            value = name,
-            onValueChange = { newName -> name = newName },
-            label = { Text("Name") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        OutlinedTextField(
-            value = course,
-            onValueChange = { newCourse -> course = newCourse },
-            label = { Text("Course") },
-            singleLine = true,
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        OutlinedTextField(
-            value = yearText,
-            onValueChange = { newYearText -> yearText = newYearText },
-            label = { Text("Year level") },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            modifier = Modifier.fillMaxWidth()
-        )
-
-        val currentError = errorMessage
-        if (currentError != null) {
-            Text(
-                text = currentError,
-                color = MaterialTheme.colorScheme.error
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text(
+                        text = "Edit Student",
+                        style = MaterialTheme.typography.titleLarge
+                    )
+                },
+                navigationIcon = {
+                    IconButton(onClick = onDone) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Back"
+                        )
+                    }
+                },
+                actions = {
+                    if (currentStudent != null) {
+                        IconButton(onClick = { showDeleteDialog = true }) {
+                            Icon(
+                                imageVector = Icons.Default.Delete,
+                                contentDescription = "Delete student",
+                                tint = MaterialTheme.colorScheme.error
+                            )
+                        }
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    titleContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    navigationIconContentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                )
             )
         }
-
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(
-                onClick = {
-                    val validationError = validateStudent(name, course, yearText)
-                    val yearLevel = yearText.trim().toIntOrNull()
-
-                    if (validationError != null) {
-                        errorMessage = validationError
-                    } else if (yearLevel != null) {
-                        val updatedStudent = currentStudent.copy(
-                            name = name.trim(),
-                            course = course.trim(),
-                            yearLevel = yearLevel
+    ) { innerPadding ->
+        if (currentStudent == null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding),
+                contentAlignment = Alignment.Center
+            ) {
+                CircularProgressIndicator()
+            }
+        } else {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(innerPadding)
+                    .verticalScroll(rememberScrollState())
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { newName -> name = newName },
+                    label = { Text("Full Name") },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.Person,
+                            contentDescription = null
                         )
-                        viewModel.updateStudent(updatedStudent)
-                        onDone()
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                OutlinedTextField(
+                    value = course,
+                    onValueChange = { newCourse -> course = newCourse },
+                    label = { Text("Course (e.g. BSIT)") },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.Info,
+                            contentDescription = null
+                        )
+                    },
+                    singleLine = true,
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                OutlinedTextField(
+                    value = yearText,
+                    onValueChange = { newYearText -> yearText = newYearText },
+                    label = { Text("Year Level (1 - 5)") },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.DateRange,
+                            contentDescription = null
+                        )
+                    },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                errorMessage?.let { currentError ->
+                    Card(
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.errorContainer
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text(
+                            text = currentError,
+                            color = MaterialTheme.colorScheme.onErrorContainer,
+                            style = MaterialTheme.typography.bodyMedium,
+                            modifier = Modifier.padding(16.dp)
+                        )
                     }
                 }
-            ) {
-                Text("Save")
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Button(
+                    onClick = {
+                        val validationError = validateStudent(name, course, yearText)
+                        val yearLevel = yearText.trim().toIntOrNull()
+
+                        if (validationError != null) {
+                            errorMessage = validationError
+                        } else if (yearLevel != null) {
+                            val updatedStudent = currentStudent.copy(
+                                name = name.trim(),
+                                course = course.trim(),
+                                yearLevel = yearLevel
+                            )
+                            viewModel.updateStudent(updatedStudent)
+                            onDone()
+                        }
+                    },
+                    shape = RoundedCornerShape(12.dp),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                ) {
+                    Text(
+                        text = "Save Changes",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
+
+                OutlinedButton(
+                    onClick = { showDeleteDialog = true },
+                    shape = RoundedCornerShape(12.dp),
+                    colors = ButtonDefaults.outlinedButtonColors(
+                        contentColor = MaterialTheme.colorScheme.error
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                ) {
+                    Text(
+                        text = "Delete Student",
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                }
             }
 
-            OutlinedButton(onClick = onDone) {
-                Text("Cancel")
-            }
-
-            OutlinedButton(
-                onClick = { showDeleteDialog = true },
-                colors = ButtonDefaults.outlinedButtonColors(
-                    contentColor = MaterialTheme.colorScheme.error
+            if (showDeleteDialog) {
+                DeleteConfirmDialog(
+                    studentName = currentStudent.name,
+                    onConfirm = {
+                        viewModel.deleteStudent(currentStudent)
+                        showDeleteDialog = false
+                        onDone()
+                    },
+                    onDismiss = { showDeleteDialog = false }
                 )
-            ) {
-                Text("Delete")
             }
         }
-    }
-
-    if (showDeleteDialog) {
-        DeleteConfirmDialog(
-            studentName = currentStudent.name,
-            onConfirm = {
-                viewModel.deleteStudent(currentStudent)
-                showDeleteDialog = false
-                onDone()
-            },
-            onDismiss = { showDeleteDialog = false }
-        )
     }
 }
