@@ -14,7 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-
+import androidx.compose.ui.Alignment
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StudentListScreen(
@@ -38,7 +38,10 @@ fun StudentListScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-        )
+                .padding(innerPadding),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("No records yet")
+        }
     }
 }
