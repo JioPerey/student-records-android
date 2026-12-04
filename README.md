@@ -28,4 +28,4 @@ git clone https://github.com/JioPerey/student-records-android.git
 
 The app starts with 5 sample students.
 
-    
+![Student Records screenshot](docs/screenshot.png)
