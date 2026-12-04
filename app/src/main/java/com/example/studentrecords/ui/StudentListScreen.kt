@@ -1,5 +1,9 @@
 package com.example.studentrecords.ui
 
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.FloatingActionButton
+import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -11,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.studentrecords.StudentViewModel
 
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StudentListScreen(
@@ -21,7 +26,13 @@ fun StudentListScreen(
     Scaffold(
         topBar = {
             TopAppBar(title = { Text("Student Records") })
+        },
+        floatingActionButton = {
+            FloatingActionButton(onClick = onAddClick) {
+                Icon(Icons.Default.Add, contentDescription = "Add Student")
+            }
         }
+
     ) { innerPadding ->
         Box(
             modifier = Modifier
