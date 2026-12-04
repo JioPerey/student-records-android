@@ -12,7 +12,7 @@ A small Android app for Create, Read, Update and Delete of student records. It i
 | Member 4 | James Peralta | Developer | Update screen |
 | Member 5 | Kenneth Perjes | Developer and UI | Delete dialog and theme |
 
-Team motto: TBD
+Team motto: If it is for you, trust that it will find you.
 
 ## How to clone and run
 Team Motto: To Build, Collaborate, And Deploy
