@@ -14,7 +14,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.studentrecords.StudentViewModel
-
+import androidx.compose.ui.Alignment
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -37,7 +37,10 @@ fun StudentListScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
-        )
+                .padding(innerPadding),
+            contentAlignment = Alignment.Center
+        ) {
+            Text("No records yet")
+        }
     }
 }
