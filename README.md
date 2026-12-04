@@ -12,6 +12,8 @@ A small Android app for Create, Read, Update and Delete of student records. It i
 | Member 4 | James Peralta | Developer | Update screen |
 | Member 5 | Kenneth Perjes | Developer and UI | Delete dialog and theme |
 
+Team motto: TBD
+
 ## How to clone and run
 
 1. Install Android Studio and the Android 17.0 (API 37) SDK platform.
@@ -26,3 +28,4 @@ git clone https://github.com/JioPerey/student-records-android.git
 
 The app starts with 5 sample students.
 
+    
