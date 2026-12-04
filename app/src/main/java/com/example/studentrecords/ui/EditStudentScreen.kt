@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -35,6 +36,7 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
     var course by remember { mutableStateOf("") }
     var yearText by remember { mutableStateOf("") }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var showDeleteDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(studentId) {
         val student = viewModel.getStudent(studentId)
@@ -129,6 +131,27 @@ fun EditStudentScreen(viewModel: StudentViewModel, studentId: Int, onDone: () ->
             OutlinedButton(onClick = onDone) {
                 Text("Cancel")
             }
+
+            OutlinedButton(
+                onClick = { showDeleteDialog = true },
+                colors = ButtonDefaults.outlinedButtonColors(
+                    contentColor = MaterialTheme.colorScheme.error
+                )
+            ) {
+                Text("Delete")
+            }
         }
+    }
+
+    if (showDeleteDialog) {
+        DeleteConfirmDialog(
+            studentName = currentStudent.name,
+            onConfirm = {
+                viewModel.deleteStudent(currentStudent)
+                showDeleteDialog = false
+                onDone()
+            },
+            onDismiss = { showDeleteDialog = false }
+        )
     }
 }
